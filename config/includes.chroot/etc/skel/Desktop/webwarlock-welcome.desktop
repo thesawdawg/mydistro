@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to WebWarlock OS
+Comment=Open the WebWarlock OS welcome document
+Exec=xdg-open /usr/share/webwarlock/docs/Welcome.md
+Icon=text-x-generic
+Terminal=false
+Categories=Documentation;

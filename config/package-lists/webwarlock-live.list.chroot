@@ -1,0 +1,6 @@
+grub-pc-bin
+grub-efi-amd64-bin
+shim-signed
+isolinux
+syslinux-common
+syslinux-utils

@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update
+apt-get install -y --no-install-recommends ca-certificates curl git tar xz-utils
+
+NVM_VERSION="${WEBWARLOCK_NVM_VERSION:-v0.40.3}"
+NVM_DIR="/usr/share/nvm"
+
+if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+  tmpdir="$(mktemp -d)"
+  git clone --depth 1 --branch "$NVM_VERSION" https://github.com/nvm-sh/nvm.git "$tmpdir/nvm"
+  rm -rf "$NVM_DIR"
+  install -d -m 0755 /usr/share
+  cp -a "$tmpdir/nvm" "$NVM_DIR"
+  rm -rf "$tmpdir"
+fi
+
+rm -rf /etc/skel/.nvm
+cp -a "$NVM_DIR" /etc/skel/.nvm
+
+UV_TARGET="${WEBWARLOCK_UV_TARGET:-x86_64-unknown-linux-gnu}"
+UV_URL="${WEBWARLOCK_UV_URL:-https://github.com/astral-sh/uv/releases/latest/download/uv-${UV_TARGET}.tar.gz}"
+
+if ! command -v uv >/dev/null 2>&1 || ! command -v uvx >/dev/null 2>&1; then
+  tmpdir="$(mktemp -d)"
+  curl -fsSL "$UV_URL" -o "$tmpdir/uv.tar.gz"
+  tar -xzf "$tmpdir/uv.tar.gz" -C "$tmpdir"
+  uv_bin="$(find "$tmpdir" -type f -name uv -perm -u+x | head -n 1)"
+  uvx_bin="$(find "$tmpdir" -type f -name uvx -perm -u+x | head -n 1)"
+
+  if [ -z "$uv_bin" ] || [ -z "$uvx_bin" ]; then
+    printf 'Unable to locate uv and uvx in %s\n' "$UV_URL" >&2
+    exit 1
+  fi
+
+  install -m 0755 "$uv_bin" /usr/local/bin/uv
+  install -m 0755 "$uvx_bin" /usr/local/bin/uvx
+  rm -rf "$tmpdir"
+fi

@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+lb build noauto "$@"
+
+output="webwarlock-os-26.04-amd64.iso"
+
+if [ -f "$output" ]; then
+  printf '%s\n' "ISO already present: $output"
+  exit 0
+fi
+
+for candidate in live-image-amd64.hybrid.iso live-image-amd64.iso binary.iso; do
+  if [ -f "$candidate" ]; then
+    cp "$candidate" "$output"
+    printf '%s\n' "Copied ISO from $candidate to $output"
+    exit 0
+  fi
+done
+
+set -- live-image-amd64*.iso
+if [ -f "$1" ]; then
+  cp "$1" "$output"
+  printf '%s\n' "Copied ISO from $1 to $output"
+  exit 0
+fi
+
+printf '%s\n' "Build completed, but no live-image-amd64 ISO was found." >&2
+printf '%s\n' "Check the lb build output for the stage that stopped before binary image generation." >&2
+exit 1

@@ -1,0 +1,4 @@
+[org.gnome.desktop.interface]
+gtk-theme='WebWarlock-Dark'
+icon-theme='elementary-xfce-dark'
+color-scheme='prefer-dark'

@@ -1,0 +1,50 @@
+#!/bin/sh
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+
+if command -v ufw >/dev/null 2>&1; then
+  # Writes the persistent ufw config that ships in the image. Rule application
+  # can fail inside the build chroot, so don't let that abort the build.
+  ufw default deny incoming || true
+  ufw default allow outgoing || true
+  ufw --force enable || true
+fi
+
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl enable unattended-upgrades.service || true
+  systemctl enable NetworkManager.service || true
+  systemctl enable lightdm.service || true
+fi
+
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+fi
+
+if command -v glib-compile-schemas >/dev/null 2>&1; then
+  glib-compile-schemas /usr/share/glib-2.0/schemas || true
+fi
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+  update-desktop-database /usr/share/applications || true
+fi
+
+if [ -x /usr/bin/google-chrome-stable ]; then
+  install -d -m 0755 /etc/skel/.config
+  cat > /etc/skel/.config/mimeapps.list <<'EOF'
+[Default Applications]
+x-scheme-handler/http=google-chrome.desktop
+x-scheme-handler/https=google-chrome.desktop
+text/html=google-chrome.desktop
+application/xhtml+xml=google-chrome.desktop
+
+[Added Associations]
+x-scheme-handler/http=google-chrome.desktop
+x-scheme-handler/https=google-chrome.desktop
+text/html=google-chrome.desktop
+application/xhtml+xml=google-chrome.desktop
+EOF
+fi
+
+chmod 0755 /usr/share/webwarlock/tools/recommended_tools.sh /usr/share/webwarlock/tools/helpful_tools.sh 2>/dev/null || true
+chmod 0755 /usr/local/bin/recommended_tools.sh /usr/local/bin/helpful_tools.sh 2>/dev/null || true

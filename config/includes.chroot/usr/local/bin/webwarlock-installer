@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+if command -v ubuntu-desktop-installer >/dev/null 2>&1; then
+  exec ubuntu-desktop-installer
+fi
+
+if command -v calamares >/dev/null 2>&1; then
+  exec pkexec calamares
+fi
+
+if command -v ubiquity >/dev/null 2>&1; then
+  exec ubiquity gtk_ui
+fi
+
+if command -v xmessage >/dev/null 2>&1; then
+  exec xmessage "No supported graphical installer is installed."
+fi
+
+printf '%s\n' "No supported graphical installer is installed." >&2
+exit 1

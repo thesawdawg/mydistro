@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141019"/>
+      <stop offset="0.55" stop-color="#1d1724"/>
+      <stop offset="1" stop-color="#0f0d13"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#512888" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#512888" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#512888" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#bg)"/>
+  <g opacity="0.38">
+    <path d="M-220 450 C 760 160, 1290 740, 2250 370 S 3520 150, 4110 380" fill="none" stroke="url(#line)" stroke-width="12"/>
+    <path d="M-180 980 C 700 690, 1300 1260, 2200 900 S 3460 650, 4080 930" fill="none" stroke="url(#line)" stroke-width="10"/>
+    <path d="M-260 1500 C 640 1220, 1240 1780, 2200 1410 S 3480 1160, 4100 1440" fill="none" stroke="url(#line)" stroke-width="8"/>
+  </g>
+  <g transform="translate(2480 560)">
+    <rect x="0" y="0" width="760" height="760" rx="96" fill="#17121d" stroke="#512888" stroke-width="18"/>
+    <path d="M150 225 L250 535 L346 225 H436 L532 535 L632 225" fill="none" stroke="#ffffff" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M154 620 H608" stroke="#512888" stroke-width="28" stroke-linecap="round"/>
+  </g>
+  <text x="320" y="1770" fill="#ffffff" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="112" font-weight="700">WebWarlock OS</text>
+  <text x="326" y="1865" fill="#cfc8d8" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="44">Ubuntu 26.04 LTS based web development workstation</text>
+</svg>

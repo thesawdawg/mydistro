@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+
+UBUNTU_MIRROR="${WEBWARLOCK_UBUNTU_MIRROR:-https://archive.ubuntu.com/ubuntu/}"
+UBUNTU_SECURITY_MIRROR="${WEBWARLOCK_UBUNTU_SECURITY_MIRROR:-https://security.ubuntu.com/ubuntu/}"
+
+lb config noauto \
+  --mode ubuntu \
+  --distribution resolute \
+  --architectures amd64 \
+  --archive-areas "main restricted universe multiverse" \
+  --apt-options "--yes -o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30" \
+  --apt-recommends false \
+  --cache true \
+  --cache-packages true \
+  --cache-indices true \
+  --cache-stages none \
+  --parent-mirror-bootstrap "${UBUNTU_MIRROR}" \
+  --parent-mirror-chroot "${UBUNTU_MIRROR}" \
+  --parent-mirror-chroot-security "${UBUNTU_SECURITY_MIRROR}" \
+  --parent-mirror-binary "${UBUNTU_MIRROR}" \
+  --parent-mirror-binary-security "${UBUNTU_SECURITY_MIRROR}" \
+  --parent-mirror-debian-installer "${UBUNTU_MIRROR}" \
+  --mirror-bootstrap "${UBUNTU_MIRROR}" \
+  --mirror-chroot "${UBUNTU_MIRROR}" \
+  --mirror-chroot-security "${UBUNTU_SECURITY_MIRROR}" \
+  --mirror-binary "${UBUNTU_MIRROR}" \
+  --mirror-binary-security "${UBUNTU_SECURITY_MIRROR}" \
+  --mirror-debian-installer "${UBUNTU_MIRROR}" \
+  --binary-images iso \
+  --bootloader grub2 \
+  --debian-installer false \
+  --bootappend-live "boot=casper quiet splash hostname=webwarlock username=webwarlock components" \
+  --iso-application "WebWarlock OS" \
+  --iso-publisher "WebWarlock OS Project" \
+  --iso-volume "WebWarlock OS 26.04 amd64" \
+  --memtest none \
+  "${@}"
+
+if [ -f config/bootstrap ]; then
+  sed -i 's/^LB_BOOTSTRAP_INCLUDE=.*/LB_BOOTSTRAP_INCLUDE="libpam-cap"/' config/bootstrap
+fi

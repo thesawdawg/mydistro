@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Recommended Developer Tools
+Comment=Install optional heavier development tools
+Exec=xfce4-terminal --hold --command recommended_tools.sh
+Icon=applications-development
+Terminal=false
+Categories=Development;System;

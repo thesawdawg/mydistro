@@ -1,0 +1,49 @@
+#!/bin/sh
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update
+apt-get install -y --no-install-recommends ca-certificates curl gnupg
+
+install -d -m 0755 /etc/apt/keyrings
+
+install_key() {
+  url="$1"
+  dest="$2"
+  tmp="$(mktemp)"
+  trap 'rm -f "$tmp"' EXIT HUP INT TERM
+
+  if [ ! -s "$dest" ]; then
+    curl -fsSL "$url" | gpg --batch --yes --dearmor > "$tmp"
+    install -m 0644 "$tmp" "$dest"
+  fi
+
+  rm -f "$tmp"
+  trap - EXIT HUP INT TERM
+}
+
+install_key "https://dl.google.com/linux/linux_signing_key.pub" \
+  /etc/apt/keyrings/google-linux-signing-keyring.gpg
+install_key "https://packages.microsoft.com/keys/microsoft.asc" \
+  /etc/apt/keyrings/packages.microsoft.gpg
+
+cat > /etc/apt/sources.list.d/google-chrome.list <<'EOF'
+deb [arch=amd64 signed-by=/etc/apt/keyrings/google-linux-signing-keyring.gpg] https://dl.google.com/linux/chrome/deb/ stable main
+EOF
+
+cat > /etc/apt/sources.list.d/vscode.list <<'EOF'
+deb [arch=amd64 signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main
+EOF
+
+apt-get update
+apt-get install -y --no-install-recommends google-chrome-stable code
+
+if [ -x /usr/bin/google-chrome-stable ]; then
+  update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/bin/google-chrome-stable 200
+  update-alternatives --set x-www-browser /usr/bin/google-chrome-stable || true
+  update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/bin/google-chrome-stable 200 || true
+  update-alternatives --set gnome-www-browser /usr/bin/google-chrome-stable || true
+fi
+
+apt-mark manual google-chrome-stable code || true

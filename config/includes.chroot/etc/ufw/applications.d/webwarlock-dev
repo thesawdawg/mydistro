@@ -1,0 +1,4 @@
+[WebWarlock Local Web Development]
+title=Common local web development ports
+description=Common web development ports. This profile is not enabled by default.
+ports=3000,3001,5000,5173,8000,8080/tcp

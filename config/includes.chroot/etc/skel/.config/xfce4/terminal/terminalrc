@@ -1,0 +1,21 @@
+[Configuration]
+FontName=Monospace 10
+MiscAlwaysShowTabs=FALSE
+MiscBell=FALSE
+MiscBordersDefault=TRUE
+MiscCursorBlinks=FALSE
+MiscCursorShape=TERMINAL_CURSOR_SHAPE_BLOCK
+MiscDefaultGeometry=100x30
+MiscInheritGeometry=FALSE
+MiscMenubarDefault=TRUE
+MiscMouseAutohide=FALSE
+MiscMouseWheelZoom=TRUE
+MiscToolbarDefault=FALSE
+MiscConfirmClose=TRUE
+BackgroundMode=TERMINAL_BACKGROUND_SOLID
+BackgroundDarkness=0.900000
+ColorForeground=#ffffff
+ColorBackground=#141019
+ColorCursor=#ffffff
+ColorBold=#ffffff
+ColorPalette=#171421;#c01c28;#26a269;#a2734c;#12488b;#512888;#2aa1b3;#d0cfcc;#5e5c64;#f66151;#33d17a;#e9ad0c;#2a7bde;#8f5bd6;#33c7de;#ffffff

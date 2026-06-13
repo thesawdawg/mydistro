@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Helpful Optional Tools
+Comment=Install optional quality-of-life utilities
+Exec=xfce4-terminal --hold --command helpful_tools.sh
+Icon=applications-utilities
+Terminal=false
+Categories=Utility;System;

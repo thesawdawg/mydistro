@@ -1,0 +1,73 @@
+#!/bin/sh
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update
+
+pkg_available() {
+  apt-cache show "$1" >/dev/null 2>&1
+}
+
+install_available() {
+  pkgs=""
+  for pkg in "$@"; do
+    if pkg_available "$pkg"; then
+      pkgs="$pkgs $pkg"
+    fi
+  done
+
+  if [ -n "$pkgs" ]; then
+    apt-get install -y --no-install-recommends $pkgs
+  fi
+}
+
+installer=""
+
+if pkg_available ubuntu-desktop-installer; then
+  install_available ubuntu-desktop-installer ubuntu-drivers-common
+  installer="ubuntu-desktop-installer"
+elif pkg_available calamares && pkg_available calamares-settings-ubuntu; then
+  install_available calamares calamares-settings-ubuntu calamares-settings-ubuntu-common ubuntu-drivers-common
+  installer="calamares"
+elif pkg_available ubiquity; then
+  install_available ubiquity ubiquity-frontend-gtk ubiquity-casper ubiquity-ubuntu-artwork ubuntu-drivers-common
+  installer="ubiquity"
+fi
+
+if [ -z "$installer" ]; then
+  printf 'No supported graphical installer package was found for this Ubuntu suite.\n' >&2
+  printf 'Tried ubuntu-desktop-installer, calamares with calamares-settings-ubuntu, and ubiquity.\n' >&2
+  exit 1
+fi
+
+printf '%s\n' "$installer" > /usr/share/webwarlock/installer-kind
+
+if [ "$installer" = "calamares" ] && [ -d /etc/calamares ]; then
+  install -d -m 0755 /etc/calamares/branding/webwarlock
+  cat > /etc/calamares/branding/webwarlock/branding.desc <<'EOF'
+---
+componentName: webwarlock
+strings:
+    productName: WebWarlock OS
+    shortProductName: WebWarlock OS
+    version: 26.04
+    shortVersion: 26.04
+    versionedName: WebWarlock OS 26.04
+    shortVersionedName: WebWarlock 26.04
+    bootloaderEntryName: WebWarlock OS
+images:
+    productLogo: /usr/share/webwarlock/assets/webwarlock-logo.svg
+    productIcon: /usr/share/webwarlock/assets/webwarlock-logo.svg
+    productWelcome: /usr/share/backgrounds/webwarlock-wallpaper.svg
+style:
+    sidebarBackground: "#15121a"
+    sidebarText: "#ffffff"
+    sidebarTextSelect: "#ffffff"
+    sidebarTextHighlight: "#512888"
+EOF
+
+  if [ -f /etc/calamares/settings.conf ] && grep -q '^branding:' /etc/calamares/settings.conf; then
+    sed -i 's/^branding:.*/branding: webwarlock/' /etc/calamares/settings.conf
+  fi
+fi

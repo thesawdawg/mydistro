@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=WebWarlock-Dark
+Comment=Dark XFCE theme with WebWarlock purple accents
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=WebWarlock-Dark
+IconTheme=elementary-xfce-dark
+CursorTheme=Adwaita
+ButtonLayout=menu:minimize,maximize,close

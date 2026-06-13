@@ -1,0 +1,43 @@
+@import url("../../Greybird-dark/gtk-3.0/gtk.css");
+
+@define-color theme_selected_bg_color #512888;
+@define-color theme_selected_fg_color #ffffff;
+@define-color accent_bg_color #512888;
+@define-color accent_fg_color #ffffff;
+
+selection,
+*:selected,
+*:selected:focus {
+  background-color: #512888;
+  color: #ffffff;
+}
+
+button.suggested-action,
+button.default,
+switch:checked,
+checkbutton check:checked,
+radiobutton radio:checked,
+scale highlight,
+progressbar progress {
+  background-color: #512888;
+  color: #ffffff;
+  border-color: #6d3bad;
+}
+
+entry:focus,
+button:focus,
+combobox:focus,
+spinbutton:focus,
+textview:focus {
+  border-color: #6d3bad;
+  box-shadow: 0 0 0 1px #512888;
+}
+
+notebook tab:checked {
+  box-shadow: inset 0 -2px #512888;
+}
+
+*:link,
+*:visited {
+  color: #b79cff;
+}

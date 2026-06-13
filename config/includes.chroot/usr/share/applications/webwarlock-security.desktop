@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Security and Defaults
+Comment=Open the WebWarlock OS security defaults document
+Exec=xdg-open /usr/share/webwarlock/docs/Security-and-Defaults.md
+Icon=security-high
+Terminal=false
+Categories=Documentation;System;
